@@ -1,0 +1,17 @@
+# Jac build output, caches, local venv and node_modules
+.jac/
+**/.jac/
+
+# Local data
+*.db
+*.db-shm
+*.db-wal
+
+# OS and editor
+.DS_Store
+.vscode/
+.idea/
+
+# Environment
+.env
+.env.*

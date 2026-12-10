@@ -1,0 +1,36 @@
+[project]
+name = "splithorizon"
+version = "0.1.0"
+description = "Decision simulator: LLM proposes, tools compute, arithmetic kills branches"
+entry-point = "main.jac"
+kind = "web-app"
+
+[dependencies]
+[dependencies.npm]
+react = "^18.2.0"
+react-dom = "^18.2.0"
+react-router-dom = "^6.22.0"
+react-error-boundary = "^5.0.0"
+
+[dependencies.npm.dev]
+vite = "^6.4.1"
+"@vitejs/plugin-react" = "4.7.0"
+typescript = "^5.3.3"
+"@types/react" = "^18.2.0"
+"@types/react-dom" = "^18.2.0"
+
+[dev-dependencies]
+
+# Serves the client at / instead of /cl/app.
+[serve]
+base_route_app = "app"
+
+[client]
+
+# Live mode only (SPLITHORIZON_LIVE=1). Mock mode never reads this.
+# Requires: jac install byllm
+#
+# Groq free tier: a key from console.groq.com, no credit card, and far higher
+# request limits than Gemini's ~20/day preview quota.
+[byllm.model]
+default_model = "groq/llama-3.3-70b-versatile"
